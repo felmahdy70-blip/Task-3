@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دراسة شاملة حول النظم الذكية وتحليل البيانات</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Tahoma, sans-serif;
+            background-color: #f4f6f9;
+            color: #263238;
+            line-height: 1.9;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 5px 0;
+        }
+
+        nav {
+            background-color: #244b75;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 10px;
+            display: inline-block;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .buttons {
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        button {
+            background-color: #244b75;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #17365d;
+        }
+
+        #welcomeMessage {
+            display: none;
+            max-width: 850px;
+            margin: 5px auto 15px;
+            padding: 12px;
+            background-color: #e2edf8;
+            color: #17365d;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        .cover {
+            background-color: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 7px;
+            border-top: 5px solid #244b75;
+            margin-bottom: 20px;
+        }
+
+        .cover h2 {
+            color: #17365d;
+            margin-bottom: 15px;
+        }
+
+        .cover p {
+            margin: 7px 0;
+        }
+
+        section {
+            background-color: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            border: 1px solid #e0e5eb;
+        }
+
+        section h2 {
+            color: #17365d;
+            border-bottom: 2px solid #d5e2f0;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #244b75;
+        }
+
+        ul {
+            padding-right: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid #ccd5df;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #244b75;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f1f4f8;
+        }
+
+        .result {
+            background-color: #edf3f9;
+            border-right: 4px solid #244b75;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+
+        .reference {
+            direction: ltr;
+            text-align: left;
+            overflow-wrap: anywhere;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background-color: #17365d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        #topButton {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 20;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            padding: 0;
+            font-size: 22px;
+        }
+
+        /* الوضع الداكن */
+        body.dark {
+            background-color: #18212b;
+            color: #e8edf2;
+        }
+
+        body.dark section,
+        body.dark .cover {
+            background-color: #263442;
+            border-color: #405265;
+        }
+
+        body.dark section h2,
+        body.dark .cover h2,
+        body.dark h3 {
+            color: #a9c9ed;
+        }
+
+        body.dark nav {
+            background-color: #101a25;
+        }
+
+        body.dark .result,
+        body.dark #welcomeMessage {
+            background-color: #34485b;
+            color: #f0f4f8;
+        }
+
+        body.dark th {
+            background-color: #365779;
+        }
+
+        body.dark tr:nth-child(even) {
+            background-color: #314151;
+        }
+
+        body.dark td {
+            border-color: #526477;
+        }
+
+        body.dark a {
+            color: #9fc9f5;
+        }
+
+        body.dark .reference a {
+            overflow-wrap: anywhere;
+        }
+
+        body.dark .cover {
+            border-top-color: #7da8d4;
+        }
+
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav a {
+                margin: 4px;
+                font-size: 13px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 6px 4px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark">
+
+    <header id="top">
+        <h1>النظم الذكية وتحليل البيانات</h1>
+        <p>دراسة شاملة حول استخدام التقنيات الذكية في تحليل البيانات</p>
+        <p>إعداد الطالب: Fady Ashraf El Mahdy</p>
+        <p>Student ID: 2501337</p>
+    </header>
+
+    <nav>
+        <a href="#introduction">المقدمة</a>
+        <a href="#indicators">مؤشرات الكفاءة</a>
+        <a href="#results">النتائج</a>
+        <a href="#system">مكونات النظام</a>
+        <a href="#plan">الخطة الزمنية</a>
+        <a href="#recommendations">التوصيات</a>
+        <a href="#references">المراجع</a>
+    </nav>
+
+    <div class="buttons">
+        <button type="button" onclick="welcomeVisitor()">رسالة ترحيب</button>
+        <button type="button" id="themeButton" onclick="changeBackground()">الوضع النهاري</button>
+    </div>
+
+    <div id="welcomeMessage" role="status" aria-live="polite">
+        أهلاً وسهلاً بحضرتك يا دكتور، يشرفني إن حضرتك تزوري Web site وتطلع على محتواها. وبحب أشكر حضرتك على وقتك واهتمامك ومتابعتك، وأتمنى إن الويب يكون واضح وينال إعجاب حضرتك. مع خالص الشكر والتقدير والاحترام.
+    </div>
+
+    <main class="container">
+
+        <div class="cover">
+            <h2>دراسة شاملة حول النظم الذكية وتحليل البيانات</h2>
+            <p>بحث حول دور التقنيات الحديثة في تطوير عمليات تحليل البيانات</p>
+            <p><strong>إعداد الطالب:</strong> Fady Ashraf El Mahdy</p>
+            <p><strong>الرقم الجامعي:</strong> 2501337</p>
+            <p>الفرقة الثانية</p>
+        </div>
+
+        <section id="introduction">
+            <h2>أولاً: المقدمة والهدف من البحث</h2>
+            <p>
+                أصبحت النظم الذكية وتحليل البيانات من المجالات المهمة في
+                العصر الحديث، حيث تعتمد المؤسسات على البيانات في فهم
+                المشكلات واتخاذ القرارات المناسبة. وتساعد التقنيات الذكية
+                في معالجة كميات كبيرة من المعلومات واستخراج نتائج يمكن
+                الاستفادة منها في تحسين الأداء.
+            </p>
+            <p>
+                يهدف هذا البحث إلى التعرف على مفهوم النظم الذكية، ودورها
+                في تحليل البيانات، والتعرف على أهم مكوناتها، بالإضافة إلى
+                عرض بعض المؤشرات والنتائج المرتبطة باستخدامها.
+            </p>
+        </section>
+
+        <section id="indicators">
+            <h2>ثانياً: مؤشرات الكفاءة والبيانات الأولية</h2>
+            <p>
+                تعتمد عملية تقييم كفاءة النظام على مجموعة من المؤشرات
+                التي تساعد في معرفة مدى تحقيق الأهداف المحددة، ومن أهمها
+                سرعة معالجة البيانات ودقة النتائج وجودة التقارير.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المؤشر</th>
+                        <th>المستهدف</th>
+                        <th>المحقق</th>
+                        <th>نسبة الإنجاز</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>جمع البيانات وتصنيفها</td>
+                        <td>1,000 سجل</td>
+                        <td>1,250 سجل</td>
+                        <td>125%</td>
+                    </tr>
+                    <tr>
+                        <td>تطوير الخوارزميات</td>
+                        <td>5 نماذج</td>
+                        <td>5 نماذج</td>
+                        <td>100%</td>
+                    </tr>
+                    <tr>
+                        <td>اختبار النظام والتحقق</td>
+                        <td>90%</td>
+                        <td>94.8%</td>
+                        <td>105%</td>
+                    </tr>
+                    <tr>
+                        <td>صياغة التوصيات والتقرير</td>
+                        <td>وثيقة كاملة</td>
+                        <td>قيد المراجعة</td>
+                        <td>90%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="results">
+            <h2>ثالثاً: التحليل الميداني والنتائج البيانية</h2>
+            <p>
+                يوضح تحليل البيانات مدى أهمية استخدام الأنظمة الذكية
+                في تقليل الوقت والجهد المبذول في معالجة المعلومات.
+                كما يساعد التحليل في اكتشاف الأنماط والعلاقات بين
+                البيانات المختلفة.
+            </p>
+            <div class="result">
+                <strong>سرعة المعالجة:</strong>
+                تشير البيانات المعروضة إلى إمكانية تحقيق سرعة معالجة
+                تصل إلى 2.5 مرة مقارنة بالأساليب التقليدية.
+            </div>
+            <div class="result">
+                <strong>معدل الأخطاء:</strong>
+                يمكن أن يصل معدل الأخطاء إلى 0.2% أو أقل في النموذج
+                المعروض عند توافر بيانات مناسبة وعمليات اختبار جيدة.
+            </div>
+            <p>
+                وتوضح هذه المؤشرات أهمية مراجعة جودة البيانات قبل
+                استخدامها، لأن دقة النتائج تعتمد بدرجة كبيرة على
+                دقة المعلومات التي يتم إدخالها إلى النظام.
+            </p>
+        </section>
+
+        <section id="discussion">
+            <h2>رابعاً: مناقشة النموذج التطبيقي</h2>
+            <p>
+                يعتمد النموذج التطبيقي للنظم الذكية على استقبال البيانات
+                من مصادر مختلفة، ثم تنظيمها ومعالجتها باستخدام مجموعة
+                من الخوارزميات التي تساعد في الوصول إلى نتائج واضحة.
+            </p>
+            <p>
+                ومن العوامل المهمة في نجاح النموذج اختيار الأدوات
+                المناسبة، وتوزيع الموارد الحوسبية بطريقة جيدة، ومتابعة
+                أداء النظام بصورة مستمرة.
+            </p>
+            <p>
+                وقد يساهم تحسين توزيع الموارد الحوسبية في تقليل زمن
+                المعالجة بنسبة تصل إلى 30% وفقاً للتقديرات الواردة
+                في النموذج المعروض.
+            </p>
+        </section>
+
+        <section id="system">
+            <h2>خامساً: الأركان الأساسية للنظام</h2>
+            <h3>1- وحدة استرجاع البيانات</h3>
+            <p>
+                تعمل على جمع البيانات من مصادرها المختلفة وتنظيمها
+                وتجهيزها قبل بدء عملية التحليل.
+            </p>
+            <h3>2- المحرك التحليلي</h3>
+            <p>
+                يقوم بمعالجة البيانات باستخدام الخوارزميات والأساليب
+                التحليلية المناسبة، بهدف اكتشاف الأنماط واستخراج النتائج.
+            </p>
+            <h3>3- جدار الحماية والخصوصية</h3>
+            <p>
+                يهدف إلى حماية البيانات ومنع الوصول غير المصرح به،
+                ويمكن استخدام تقنيات التشفير مثل AES-256 لحماية
+                المعلومات الحساسة.
+            </p>
+            <h3>4- واجهة العرض التفاعلية</h3>
+            <p>
+                تساعد المستخدم على عرض النتائج في صورة جداول
+                ورسوم ومؤشرات تسهل فهم المعلومات.
+            </p>
+        </section>
+
+        <section id="plan">
+            <h2>سادساً: الخطة الزمنية المقترحة</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>المرحلة</th>
+                        <th>الفترة الزمنية</th>
+                        <th>الأعمال المطلوبة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>المرحلة الأولى</td>
+                        <td>الشهر الأول والثاني</td>
+                        <td>جمع البيانات وتنظيمها</td>
+                    </tr>
+                    <tr>
+                        <td>المرحلة الثانية</td>
+                        <td>الشهر الثالث والرابع</td>
+                        <td>تطوير النظام واختبار الخوارزميات</td>
+                    </tr>
+                    <tr>
+                        <td>المرحلة الثالثة</td>
+                        <td>الشهر الخامس والسادس</td>
+                        <td>تقييم النتائج وإعداد التقرير النهائي</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="recommendations">
+            <h2>سابعاً: التوصيات</h2>
+            <ul>
+                <li>الاهتمام بتوسيع مصادر البيانات وتحسين جودتها.</li>
+                <li>تطبيق وسائل مناسبة لحماية المعلومات والخصوصية.</li>
+                <li>الاستفادة من الخدمات السحابية عند الحاجة إلى موارد حوسبية إضافية.</li>
+                <li>تدريب العاملين على استخدام أدوات تحليل البيانات والنظم الذكية.</li>
+                <li>مراجعة نتائج النظام وتحديثه بصورة مستمرة.</li>
+            </ul>
+        </section>
+
+        <section id="conclusion">
+            <h2>ثامناً: الخاتمة</h2>
+            <p>
+                في نهاية البحث، يتضح أن النظم الذكية وتحليل البيانات
+                أصبحا من الأدوات المهمة التي تساعد المؤسسات على
+                تطوير أعمالها وتحسين جودة القرارات. كما أن الاستخدام
+                الصحيح لهذه التقنيات يتطلب الاهتمام بجودة البيانات
+                وأمن المعلومات وتطوير مهارات المستخدمين.
+            </p>
+            <p>
+                ولذلك فإن الاستثمار في هذه المجالات يمكن أن يساهم
+                في تحسين الأداء ورفع كفاءة العمل ومواكبة التطورات
+                التكنولوجية الحديثة.
+            </p>
+        </section>
+
+        <section id="references">
+            <h2>تاسعاً: المراجع</h2>
+            <div class="reference">
+                <p>
+                    1. Tabassi, E. (2023). Artificial Intelligence Risk
+                    Management Framework (AI RMF 1.0).
+                    NIST AI 100-1.
+                    <a href="https://doi.org/10.6028/NIST.AI.100-1"
+                       target="_blank" rel="noopener">
+                        https://doi.org/10.6028/NIST.AI.100-1
+                    </a>
+                </p>
+            </div>
+            <div class="reference">
+                <p>
+                    2. Mell, P., &amp; Grance, T. (2011). The NIST Definition
+                    of Cloud Computing. NIST SP 800-145.
+                    <a href="https://doi.org/10.6028/NIST.SP.800-145"
+                       target="_blank" rel="noopener">
+                        https://doi.org/10.6028/NIST.SP.800-145
+                    </a>
+                </p>
+            </div>
+            <div class="reference">
+                <p>
+                    3. National Institute of Standards and Technology.
+                    (2023). Advanced Encryption Standard (AES).
+                    FIPS 197.
+                    <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1"
+                       target="_blank" rel="noopener">
+                        https://doi.org/10.6028/NIST.FIPS.197-upd1
+                    </a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>إعداد الطالب: Fady Ashraf El Mahdy</p>
+        <p>ID: 2501337</p>
+    </footer>
+
+    <button
+        type="button"
+        id="topButton"
+        onclick="goToTop()"
+        aria-label="العودة إلى أعلى الصفحة">
+        ↑
+    </button>
+
+    <script>
+        // إظهار رسالة الترحيب وإخفاؤها عند الضغط مرة أخرى
+        function welcomeVisitor() {
+            var message = document.getElementById("welcomeMessage");
+
+            if (message.style.display === "block") {
+                message.style.display = "none";
+            } else {
+                message.style.display = "block";
+            }
+        }
+
+        // التبديل بين الوضع الليلي والنهاري
+        function changeBackground() {
+            document.body.classList.toggle("dark");
+
+            var themeButton = document.getElementById("themeButton");
+            if (document.body.classList.contains("dark")) {
+                themeButton.textContent = "الوضع النهاري";
+            } else {
+                themeButton.textContent = "الوضع الليلي";
+            }
+        }
+
+        // إظهار زر العودة للأعلى عند النزول في الصفحة
+        window.addEventListener("scroll", function () {
+            var topButton = document.getElementById("topButton");
+
+            if (window.scrollY > 300) {
+                topButton.style.display = "block";
+            } else {
+                topButton.style.display = "none";
+            }
+        });
+
+        // العودة إلى بداية الصفحة
+        function goToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+</html>
